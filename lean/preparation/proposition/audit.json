@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A positive semidefinite input needs a bounded inverse to meet the strict positivity assumption. The quantified spaces can have arbitrary dimension.",
+      "clause": "operator-domain",
+      "conclusion": "The universal implication applies to every pair in this domain. Both endpoint order comparisons take place in the bounded operator algebra of that space.",
+      "definitions": "Bounded linear endomorphisms are continuous complex linear maps from the space to itself. Strict positivity pairs self-adjointness and nonnegative real quadratic form with invertibility in the bounded endomorphism algebra.",
+      "dependencies": "The Hilbert space instances and bounded endomorphism type come from Mathlib. Invertibility is expressed by being a unit in that algebra.",
+      "hypotheses": "Both operators separately satisfy positivity and are units. The assumptions represent strict positivity for each input, including the bounded inverse required by the source.",
+      "nonvacuity": "The complex numbers furnish a Hilbert space, and the identity on that space is a strictly positive bounded endomorphism for either input.",
+      "quantifiers": "The outer binder ranges over complex Hilbert spaces through the normed group, complex inner product and completeness instances. The operator pair then ranges over all bounded linear endomorphisms of that space.",
+      "scope_and_credit": "Section One states the operator domain. Theorem Three dot Twelve gives the strict positivity domain inherited by Seo, Wada, and Yamazaki’s follow-up question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quadratic form can vanish. Equality is allowed in the comparisons with the identity while each input must be strictly positive.",
+      "clause": "spectral-powers-and-order",
+      "conclusion": "The two comparisons use the identity of the same endomorphism algebra and the same predicate of self-adjointness and nonnegative quadratic form.",
+      "definitions": "Real continuous functional calculus gives the spectral powers. An upper bound by the identity in the Löwner order means positivity of the identity minus the operator.",
+      "dependencies": "The operations use the real continuous functional calculus, real power on scalars, inner product, identity and subtraction of bounded endomorphisms.",
+      "hypotheses": "Input positivity and bounded invertibility keep the spectra in the strictly positive reals. This permits the inverse half power of the first input.",
+      "nonvacuity": "On the complex line the identity has every relevant spectral power equal to the identity, whose difference from itself is the zero positive operator.",
+      "quantifiers": "Real powers act on the same operator algebra for each quantified space. The positivity predicate checks the quadratic form at every vector of that space.",
+      "scope_and_credit": "Section One of Seo, Wada, and Yamazaki fixes strict positivity and the Löwner order relevant to Equation Three dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section One defines the inner geometric mean at the endpoints as well. The interior weight used here covers the entire question and falls within Definition Two dot One.",
+      "clause": "weighted-geometric-mean",
+      "conclusion": "The intermediate operator is the weighted geometric mean of the inverse of the first input and the second input, for the quantified weight.",
+      "definitions": "Taking the inverse of the first input as the first argument puts its inverse half power outside and its positive half power around the second input inside.",
+      "dependencies": "The expression uses the real spectral calculus and the product in the bounded operator algebra, where multiplication is composition in the displayed order.",
+      "hypotheses": "The inverse of the first input is strictly positive, and strict positivity of the second input supplies the positivity required by the weighted geometric mean.",
+      "nonvacuity": "At two identity inputs, the inner sandwich and its spectral power equal the identity. The outer factors then give the identity as the intermediate mean.",
+      "quantifiers": "The general formula admits a strictly positive first argument and a positive second argument for an interior weight. The question uses the inverse of the first input as that first argument.",
+      "scope_and_credit": "Section One gives the ordinary weighted geometric mean that supplies the inner operation in the Dinh, Tam, and Vuong construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight one half the two spectral mean families meet at the common midpoint, where the open exponent interval for this question is empty.",
+      "clause": "spectral-mean-specialization",
+      "conclusion": "The two square-root factors sandwich the specified real power of the first input and give the Dinh, Tam, and Vuong weighted spectral geometric mean.",
+      "definitions": "The outer factors are the positive square root of the intermediate mean. With the second parameter fixed at one half, the middle exponent is twice one minus the weight.",
+      "dependencies": "The specialization uses the inner weighted geometric mean, its real spectral square root and the stated real spectral power of the first operator.",
+      "hypotheses": "Strict positivity ensures the inner conjugation uses invertible positive factors and supplies a positive invertible argument for the outer square root.",
+      "nonvacuity": "Two identity inputs give identity factors and hence the identity as the spectral mean for each weight in the question.",
+      "quantifiers": "The spectral mean is evaluated for each admissible pair and weight. The second parameter of the two-parameter family is fixed at one half.",
+      "scope_and_credit": "Seo, Wada, and Yamazaki give this specialization in Definition Two dot One and cite Dinh, Tam, and Vuong for introducing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem covers equality at twice the weight. Exponent one gives identical comparisons. At weight one half the required strict inequalities cannot both hold.",
+      "clause": "weight-and-exponent-range",
+      "conclusion": "The implication covers every weight and exponent in the open range specified immediately after Theorem Three dot Twelve.",
+      "definitions": "The weight is the first parameter of the mean. The exponent is the shared real spectral power applied to both arguments in the consequent.",
+      "dependencies": "The bounds use ordered real arithmetic and the remaining interval explicitly stated after the theorem on page ten.",
+      "hypotheses": "The weight is strictly positive and at most one half. The exponent is strictly greater than twice that weight and strictly less than one.",
+      "nonvacuity": "Weight one quarter and exponent three quarters meet the four scalar conditions. Two identities on the complex line supply admissible inputs.",
+      "quantifiers": "The weight and shared exponent are universally quantified real numbers following the space and two input operators.",
+      "scope_and_credit": "Seo, Wada, and Yamazaki pose this remaining case in the unnumbered paragraph. Their adjacent theorem supplies the smaller sufficient exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the identity is admitted at both ends. The two strict exponent inequalities express the interval asked about after the theorem.",
+      "clause": "ando-hiai-implication",
+      "conclusion": "The mean of the two powered inputs lies below the identity in Löwner order. Both comparisons are weak and the forward direction agrees with Equation Three dot Four.",
+      "definitions": "Each order comparison is positivity of the identity minus the mean. The consequent takes the mean after applying the real spectral power separately to each input.",
+      "dependencies": "The specialized spectral mean, real continuous functional calculus, positivity predicate and identity endomorphism are the operations used by the conclusion.",
+      "hypotheses": "The antecedent supplies the upper bound by the identity for the original pair, in addition to the strict positivity and parameter hypotheses.",
+      "nonvacuity": "Two identity inputs at admissible parameters give the identity as the original mean, providing instances with a satisfied antecedent.",
+      "quantifiers": "The implication is under the space, operator, weight and exponent quantifiers. The means on its two sides use the same weight and space.",
+      "scope_and_credit": "Equation Three dot Four gives the direction. The following unnumbered paragraph by Seo, Wada, and Yamazaki poses the open range for this implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7ec4bd9f093b06f0c33f69c5afe6b9842cc842c05518ed033bf7d9ebe65584b",
+  "repository": "lean4human/L4H-20261211-190231-0A63-AndoHiaiForDinhTamVuongSpectralGeometricMean",
+  "reviewer_operation": "site-review-VJAYk-nT4qnRJkckcPa1HB-NHXd4W_8rrygd8w8Ocvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint supplies the operator domain, order and means on its first three pages, and supplies the direction and open parameter range in Equation Three dot Four, Theorem Three dot Twelve and the immediately following paragraph on page ten. The six clauses cover the space and operator quantifiers, strict positivity, spectral powers and Löwner order, the inner geometric mean formula, the fixed spectral specialization, the exact real parameter interval, and the forward implication using the same mean for the original and powered inputs. Both submitted languages cover those conditions and the same conclusion. The numbered Problem Three dot Eleven has its own parameter family, source location and proof record.",
+  "source_digest": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9",
+  "target_id": "proposition"
+}

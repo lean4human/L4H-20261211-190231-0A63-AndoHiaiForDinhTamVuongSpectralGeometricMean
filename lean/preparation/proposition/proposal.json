@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be any complex Hilbert space and let $A,B$ be bounded strictly positive operators on $H$.",
+      "id": "operator-domain",
+      "lean_fragment": "    ∀ (A B : H →L[ℂ] H) (k q : ℝ),\n      positive A → IsUnit A → positive B → IsUnit B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Strict positivity means positivity and bounded invertibility. All real powers are defined by spectral functional calculus. The inequalities use the Löwner order, and $I$ is the identity operator on $H$.",
+      "id": "spectral-powers-and-order",
+      "lean_fragment": "    let spectralPower : (H →L[ℂ] H) → ℝ → (H →L[ℂ] H) :=\n      fun T p => cfc (fun x : ℝ => Real.rpow x p) T\n    let positive : (H →L[ℂ] H) → Prop :=\n      fun T => IsSelfAdjoint T ∧ ∀ x : H, 0 ≤ (inner ℂ (T x) x).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<k<1$, write $\\#_k$ for the weighted geometric mean, defined for bounded operators $X>0$ and $Y\\ge 0$ on $H$. The Dinh–Tam–Vuong weighted spectral geometric mean is $F_{k,1/2}$.\n\n$$\n\\begin{aligned}\nX\\mathbin{\\#_k}Y\n&= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^k X^{1/2},\\\\",
+      "id": "weighted-geometric-mean",
+      "lean_fragment": "        let half := spectralPower A (1 / 2)\n        let inverseHalf := spectralPower A (-1 / 2)\n        let weightedGeometricMean := inverseHalf * spectralPower (half * B * half) k * inverseHalf",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_k(A,B)&=\\bigl(A^{-1}\\mathbin{\\#_k}B\\bigr)^{1/2},\\\\\nF_{k,1/2}(A,B)&=S_k(A,B)\\,A^{2(1-k)}\\,S_k(A,B).",
+      "id": "spectral-mean-specialization",
+      "lean_fragment": "        let S := spectralPower weightedGeometricMean (1 / 2)\n        S * spectralPower A (2 * (1 - k)) * S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following implication hold for every such $H,A,B$, every $0<k\\le \\tfrac12$ and every $2k<q<1$?",
+      "id": "weight-and-exponent-range",
+      "lean_fragment": "    ∀ (A B : H →L[ℂ] H) (k q : ℝ),\n      positive A → IsUnit A → positive B → IsUnit B →\n      0 < k → k ≤ 1 / 2 → 2 * k < q → q < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{k,1/2}(A,B)\\le I\n\\quad\\Longrightarrow\\quad\nF_{k,1/2}(A^q,B^q)\\le I.\n$$",
+      "id": "ando-hiai-implication",
+      "lean_fragment": "      positive (1 - spectralGeometricMean A B k) →\n      positive (1 - spectralGeometricMean (spectralPower A q) (spectralPower B q) k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f525d652d890440a00abecca55d26765bd3b987",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the remaining universal implication using the weighted spectral geometric mean, real spectral powers, bounded invertibility and Löwner order.",
+      "credit": "Yuki Seo, Shuhei Wada, and Takeaki Yamazaki pose the question and establish the adjacent sufficient exponent bound. Dinh, Tam, and Vuong introduced the weighted spectral geometric mean used here.",
+      "motivation": "The source establishes the Ando–Hiai implication for positive exponents up to twice the geometric weight. The authors ask whether it also holds for all larger common exponents below one, for positive invertible inputs and a positive weight at most one half.",
+      "statement": "Let $H$ be any complex Hilbert space and let $A,B$ be bounded strictly positive operators on $H$. For $0<k<1$, write $\\#_k$ for the weighted geometric mean, defined for bounded operators $X>0$ and $Y\\ge 0$ on $H$. The Dinh–Tam–Vuong weighted spectral geometric mean is $F_{k,1/2}$.\n\n$$\n\\begin{aligned}\nX\\mathbin{\\#_k}Y\n&= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^k X^{1/2},\\\\\nS_k(A,B)&=\\bigl(A^{-1}\\mathbin{\\#_k}B\\bigr)^{1/2},\\\\\nF_{k,1/2}(A,B)&=S_k(A,B)\\,A^{2(1-k)}\\,S_k(A,B).\n\\end{aligned}\n$$\n\nDoes the following implication hold for every such $H,A,B$, every $0<k\\le \\tfrac12$ and every $2k<q<1$?\n\n$$\nF_{k,1/2}(A,B)\\le I\n\\quad\\Longrightarrow\\quad\nF_{k,1/2}(A^q,B^q)\\le I.\n$$",
+      "title": "The Ando–Hiai implication for the Dinh–Tam–Vuong weighted spectral geometric mean"
+    },
+    "zh": {
+      "contribution": "Lean 目标展开加权谱几何均值，用实谱幂、有界可逆性和 Löwner 偏序刻画原文所问的算子全称命题。",
+      "credit": "Yuki Seo、Shuhei Wada 和 Takeaki Yamazaki 提出该问题，并证明了相邻定理中的充分指数区间。此处所用的加权谱几何均值由 Dinh、Tam 和 Vuong 引入。",
+      "motivation": "原文已证明 Ando–Hiai 蕴含在正指数不超过几何权重两倍时成立。作者继续询问，当两个算子均严格为正、几何权重为正且至多为二分之一时，该蕴含是否对所有高于此界且小于一的共同指数成立。",
+      "statement": "设 $H$ 为任意复希尔伯特空间，$A,B$ 为 $H$ 上的有界严格正算子。取 $0<k<1$，记 $\\#_k$ 为加权几何均值，其定义域为 $H$ 上满足 $X>0$、$Y\\ge 0$ 的有界算子对。Dinh–Tam–Vuong 加权谱几何均值记作 $F_{k,1/2}$。\n\n$$\n\\begin{aligned}\nX\\mathbin{\\#_k}Y\n&= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^k X^{1/2},\\\\\nS_k(A,B)&=\\bigl(A^{-1}\\mathbin{\\#_k}B\\bigr)^{1/2},\\\\\nF_{k,1/2}(A,B)&=S_k(A,B)\\,A^{2(1-k)}\\,S_k(A,B).\n\\end{aligned}\n$$\n\n对任意这样的 $H,A,B$，以及任意满足 $0<k\\le \\tfrac12$、$2k<q<1$ 的参数，下列蕴含是否成立？\n\n$$\nF_{k,1/2}(A,B)\\le I\n\\quad\\Longrightarrow\\quad\nF_{k,1/2}(A^q,B^q)\\le I.\n$$",
+      "title": "Dinh–Tam–Vuong 加权谱几何均值的 Ando–Hiai 蕴含"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190231-0A63-AndoHiaiForDinhTamVuongSpectralGeometricMean",
+  "review_scope": {
+    "boundary_cases": "The adjacent theorem includes exponent equal to twice the weight. At exponent one the comparisons coincide. Weight one half has an empty remaining strict interval.",
+    "correspondence": {
+      "conclusion": "From the original mean lying below the identity, infer that the same mean of the two separately powered inputs lies below the identity.",
+      "correspondence": "The target uses bounded complex linear endomorphisms, self-adjoint quadratic-form positivity, units, spectral functional calculus and positivity of the identity minus the corresponding mean on both sides.",
+      "definitions": "Section One supplies strict positivity, Löwner order and the inner geometric mean. Definition Two dot One with its second parameter set to one half supplies the outer square roots and the middle real power.",
+      "hypotheses": "The quantifiers cover a complex Hilbert space, two bounded positive invertible operators, a positive weight at most one half, and a common exponent strictly between twice the weight and one.",
+      "reviewer": "site-review-VJAYk-nT4qnRJkckcPa1HB-NHXd4W_8rrygd8w8Ocvc",
+      "scope": "The target follows the unnumbered question about the Dinh, Tam, and Vuong mean. The neighboring Problem Three dot Eleven varies the outer exponent in the family with inner weight fixed at one half.",
+      "source_statement": "Page ten of the first arXiv version asks in the paragraph following Theorem Three dot Twelve whether Equation Three dot Four holds in the remaining strict exponent interval."
+    },
+    "dependencies": "The target imports Mathlib for real continuous functional calculus, real scalar powers, bounded complex linear endomorphisms, and Hilbert space operations.",
+    "domains": "The Hilbert space instances allow arbitrary dimension in the type universe of the Lean target. Both inputs are bounded complex linear endomorphisms subject to separate positivity and invertibility assumptions. The scalar parameters are real.",
+    "nonvacuity": "On the complex line take both inputs to be the identity, the weight one quarter, and the exponent three quarters. The parameter conditions and the antecedent hold.",
+    "preparer": "site-publication-8f525d652d890440a00abecca55d26765bd3b987",
+    "reviewer": "site-review-VJAYk-nT4qnRJkckcPa1HB-NHXd4W_8rrygd8w8Ocvc",
+    "source_sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9",
+    "target_digest": "a794a9b0b8771420a33fd3f993d742a562cafab10f3cc812b1a867c22589e29f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuki Seo",
+      "Shuhei Wada",
+      "Takeaki Yamazaki"
+    ],
+    "locator": "Section Three, page ten, the unnumbered paragraph immediately after Theorem Three dot Twelve, referring to Equation Three dot Four.",
+    "path": "README.md",
+    "prior_credit": "Seo, Wada, and Yamazaki pose the question and prove the sufficient exponent bound in Theorem Three dot Twelve. They credit Dinh, Tam, and Vuong with introducing this weighted spectral geometric mean.",
+    "revision": "8f525d652d890440a00abecca55d26765bd3b987",
+    "sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9"
+  },
+  "source_digest": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9",
+  "sources": {
+    "README.md": {
+      "sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    let spectralPower : (H →L[ℂ] H) → ℝ → (H →L[ℂ] H) :=\n      fun T p => cfc (fun x : ℝ => Real.rpow x p) T\n    let positive : (H →L[ℂ] H) → Prop :=\n      fun T => IsSelfAdjoint T ∧ ∀ x : H, 0 ≤ (inner ℂ (T x) x).re\n    let spectralGeometricMean : (H →L[ℂ] H) → (H →L[ℂ] H) → ℝ → (H →L[ℂ] H) :=\n      fun A B k =>\n        let half := spectralPower A (1 / 2)\n        let inverseHalf := spectralPower A (-1 / 2)\n        let weightedGeometricMean := inverseHalf * spectralPower (half * B * half) k * inverseHalf\n        let S := spectralPower weightedGeometricMean (1 / 2)\n        S * spectralPower A (2 * (1 - k)) * S\n    ∀ (A B : H →L[ℂ] H) (k q : ℝ),\n      positive A → IsUnit A → positive B → IsUnit B →\n      0 < k → k ≤ 1 / 2 → 2 * k < q → q < 1 →\n      positive (1 - spectralGeometricMean A B k) →\n      positive (1 - spectralGeometricMean (spectralPower A q) (spectralPower B q) k)\n",
+    "state": "preparing",
+    "target_digest": "a794a9b0b8771420a33fd3f993d742a562cafab10f3cc812b1a867c22589e29f"
+  },
+  "target_id": "proposition"
+}
