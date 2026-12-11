@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190231-0A63-AndoHiaiForDinhTamVuongSpectralGeometricMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be any complex Hilbert space and let $A,B$ be bounded strictly positive operators on $H$. For $0<k<1$, write $\\#_k$ for the weighted geometric mean, defined for bounded operators $X>0$ and $Y\\ge 0$ on $H$. The Dinh–Tam–Vuong weighted spectral geometric mean is $F_{k,1/2}$.\n\n$$\n\\begin{aligned}\nX\\mathbin{\\#_k}Y\n&= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^k X^{1/2},\\\\\nS_k(A,B)&=\\bigl(A^{-1}\\mathbin{\\#_k}B\\bigr)^{1/2},\\\\\nF_{k,1/2}(A,B)&=S_k(A,B)\\,A^{2(1-k)}\\,S_k(A,B).\n\\end{aligned}\n$$\n\nDoes the following implication hold for every such $H,A,B$, every $0<k\\le \\tfrac12$ and every $2k<q<1$?\n\n$$\nF_{k,1/2}(A,B)\\le I\n\\quad\\Longrightarrow\\quad\nF_{k,1/2}(A^q,B^q)\\le I.\n$$",
+          "title": "The Ando–Hiai implication for the Dinh–Tam–Vuong weighted spectral geometric mean",
+          "value": "The authors ask whether the Ando–Hiai implication for this mean extends from the exponent range of their theorem to all larger exponents below one."
+        },
+        "zh": {
+          "statement": "设 $H$ 为任意复希尔伯特空间，$A,B$ 为 $H$ 上的有界严格正算子。取 $0<k<1$，记 $\\#_k$ 为加权几何均值，其定义域为 $H$ 上满足 $X>0$、$Y\\ge 0$ 的有界算子对。Dinh–Tam–Vuong 加权谱几何均值记作 $F_{k,1/2}$。\n\n$$\n\\begin{aligned}\nX\\mathbin{\\#_k}Y\n&= X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^k X^{1/2},\\\\\nS_k(A,B)&=\\bigl(A^{-1}\\mathbin{\\#_k}B\\bigr)^{1/2},\\\\\nF_{k,1/2}(A,B)&=S_k(A,B)\\,A^{2(1-k)}\\,S_k(A,B).\n\\end{aligned}\n$$\n\n对任意这样的 $H,A,B$，以及任意满足 $0<k\\le \\tfrac12$、$2k<q<1$ 的参数，下列蕴含是否成立？\n\n$$\nF_{k,1/2}(A,B)\\le I\n\\quad\\Longrightarrow\\quad\nF_{k,1/2}(A^q,B^q)\\le I.\n$$",
+          "title": "Dinh–Tam–Vuong 加权谱几何均值的 Ando–Hiai 蕴含",
+          "value": "作者在定理中给出了使该均值满足 Ando–Hiai 蕴含的指数上界。这里问，对所有超过该上界且小于一的指数，该蕴含是否仍然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuki Seo",
+          "Shuhei Wada",
+          "Takeaki Yamazaki"
+        ],
+        "locator": "Section Three, page ten, the unnumbered paragraph immediately after Theorem Three dot Twelve, referring to Equation Three dot Four.",
+        "path": "README.md",
+        "prior_credit": "Seo, Wada, and Yamazaki pose the question and prove the sufficient exponent bound in Theorem Three dot Twelve. They credit Dinh, Tam, and Vuong with introducing this weighted spectral geometric mean.",
+        "revision": "8f525d652d890440a00abecca55d26765bd3b987",
+        "sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9"
+      },
+      "state": "preparing",
+      "target_digest": "a794a9b0b8771420a33fd3f993d742a562cafab10f3cc812b1a867c22589e29f"
+    }
+  }
 }
