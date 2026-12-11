@@ -24,6 +24,30 @@
           "value": "作者在定理中给出了使该均值满足 Ando–Hiai 蕴含的指数上界。这里问，对所有超过该上界且小于一的指数，该蕴含是否仍然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The adjacent theorem includes exponent equal to twice the weight. At exponent one the comparisons coincide. Weight one half has an empty remaining strict interval.",
+        "correspondence": {
+          "conclusion": "From the original mean lying below the identity, infer that the same mean of the two separately powered inputs lies below the identity.",
+          "correspondence": "The target uses bounded complex linear endomorphisms, self-adjoint quadratic-form positivity, units, spectral functional calculus and positivity of the identity minus the corresponding mean on both sides.",
+          "definitions": "Section One supplies strict positivity, Löwner order and the inner geometric mean. Definition Two dot One with its second parameter set to one half supplies the outer square roots and the middle real power.",
+          "hypotheses": "The quantifiers cover a complex Hilbert space, two bounded positive invertible operators, a positive weight at most one half, and a common exponent strictly between twice the weight and one.",
+          "reviewer": "site-review-VJAYk-nT4qnRJkckcPa1HB-NHXd4W_8rrygd8w8Ocvc",
+          "scope": "The target follows the unnumbered question about the Dinh, Tam, and Vuong mean. The neighboring Problem Three dot Eleven varies the outer exponent in the family with inner weight fixed at one half.",
+          "source_statement": "Page ten of the first arXiv version asks in the paragraph following Theorem Three dot Twelve whether Equation Three dot Four holds in the remaining strict exponent interval."
+        },
+        "dependencies": "The target imports Mathlib for real continuous functional calculus, real scalar powers, bounded complex linear endomorphisms, and Hilbert space operations.",
+        "domains": "The Hilbert space instances allow arbitrary dimension in the type universe of the Lean target. Both inputs are bounded complex linear endomorphisms subject to separate positivity and invertibility assumptions. The scalar parameters are real.",
+        "evidence": {
+          "audit_sha256": "0c66126dd63a93f40b0baa24a328ae9b337ae0fb69dd8bc8701554c8b7779a57",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7ec4bd9f093b06f0c33f69c5afe6b9842cc842c05518ed033bf7d9ebe65584b"
+        },
+        "nonvacuity": "On the complex line take both inputs to be the identity, the weight one quarter, and the exponent three quarters. The parameter conditions and the antecedent hold.",
+        "preparer": "site-publication-8f525d652d890440a00abecca55d26765bd3b987",
+        "reviewer": "site-review-VJAYk-nT4qnRJkckcPa1HB-NHXd4W_8rrygd8w8Ocvc",
+        "source_sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9",
+        "target_digest": "a794a9b0b8771420a33fd3f993d742a562cafab10f3cc812b1a867c22589e29f"
+      },
       "source": {
         "authors": [
           "Yuki Seo",
@@ -36,7 +60,7 @@
         "revision": "8f525d652d890440a00abecca55d26765bd3b987",
         "sha256": "ac749d3960a3d021f41b50f3dea7f24ef080a08833aac3698325d4af05da4ce9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a794a9b0b8771420a33fd3f993d742a562cafab10f3cc812b1a867c22589e29f"
     }
   }
